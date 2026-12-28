@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "scores": {
+      "$run": {
+        ".read": true,
+        ".indexOn": ["s"],
+        "$id": {
+          ".write": "!data.exists() && newData.exists() && $run.matches(/^[0-4]$/)",
+          ".validate": "newData.hasChildren(['n', 's', 't', 'at'])",
+          "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 14" },
+          "s": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 5000000" },
+          "t": { ".validate": "newData.isString() && newData.val().length <= 60" },
+          "at": { ".validate": "newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
